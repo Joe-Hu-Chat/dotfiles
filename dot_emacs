@@ -121,29 +121,32 @@
 ;(setq auto-window-vscroll nil)   ; Disable automatic window vertical scrolling
 
 ;;; Useful shortcut to scroll back and forth
-(defun scroll-up-keep-cursor ()
+(defun scroll-up-stride ()
   "Scroll up without moving cursor."
   (interactive)
-  (scroll-up 1))
+  (scroll-up 5))
 
-(defun scroll-down-keep-cursor ()
+(defun scroll-down-stride ()
   "Scroll down without moving cursor."
   (interactive)
-  (scroll-down 1))
+  (scroll-down 5))
 
-(global-set-key (kbd "M-n") 'scroll-up-keep-cursor)
-(global-set-key (kbd "M-p") 'scroll-down-keep-cursor)
+(global-set-key (kbd "M-j") 'scroll-up-stride)
+(global-set-key (kbd "M-k") 'scroll-down-stride)
+
+(global-set-key (kbd "M-n") 'scroll-up-line)
+(global-set-key (kbd "M-p") 'scroll-down-line)
 
 ;;; Unset and Rebind scrolling keybinding in markdown mode
 (with-eval-after-load 'markdown-mode
      (define-key markdown-mode-map (kbd "M-n") nil)
-     (define-key markdown-mode-map (kbd "M-n") 'scroll-up-keep-cursor)
+     (define-key markdown-mode-map (kbd "M-n") 'scroll-up-line)
      (define-key markdown-mode-map (kbd "M-p") nil)
-     (define-key markdown-mode-map (kbd "M-p") 'scroll-down-keep-cursor))
+     (define-key markdown-mode-map (kbd "M-p") 'scroll-down-line))
 
 ;;; Backup key bindings for scrolling up and down
-(global-set-key (kbd "C-,") 'scroll-up-keep-cursor)
-(global-set-key (kbd "C-.") 'scroll-down-keep-cursor)
+(global-set-key (kbd "C-,") 'scroll-up-line)
+(global-set-key (kbd "C-.") 'scroll-down-line)
 ;;; Horizontal scrolling
 ;; "C-x <", "C-x >"
 
