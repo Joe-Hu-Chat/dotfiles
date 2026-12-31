@@ -10,3 +10,11 @@ set -g renumber-windows on
 # Smooth scroll
 bind-key -T copy-mode M-n send-keys -X scroll-down
 bind-key -T copy-mode M-p send-keys -X scroll-up
+
+# Highlight active pane
+set -g pane-border-style 'fg=colour240'
+set -g pane-active-border-style 'fg=green,bold'
+
+# Always show pane identity
+set -g pane-border-status top
+set -g pane-border-format ' #{pane_index} #{?pane_active} '
